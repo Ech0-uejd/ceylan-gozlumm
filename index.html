@@ -1,27 +1,968 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808"><title>Senli Mutlu Yarınlara</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Senli Mutlu Yarınlara 🤍</title>
+
 <style>
-:root{--bg:#080808;--fg:#f4f4f4;--muted:#aaa;--line:rgba(255,255,255,.16)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 15%,rgba(255,255,255,.09),transparent 45%),linear-gradient(120deg,transparent 30%,rgba(255,255,255,.025),transparent 70%)}#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7}.screen{position:relative;z-index:1}.login{min-height:100svh;display:grid;place-items:center;padding:24px}.login-card{width:min(440px,100%);text-align:center;padding:48px 30px;border:1px solid var(--line);background:rgba(12,12,12,.78);backdrop-filter:blur(14px);box-shadow:0 20px 80px #000;border-radius:4px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#aaa}.login h1{font-size:clamp(34px,8vw,54px);font-weight:400;letter-spacing:.04em;margin:20px 0 12px}.login p{color:#aaa;font:12px Arial,sans-serif;letter-spacing:.12em}.login input{width:100%;margin:24px 0 12px;padding:15px;background:#111;border:1px solid #555;color:white;text-align:center;letter-spacing:.3em;outline:none}.btn{border:1px solid #eee;background:#eee;color:#080808;padding:14px 25px;letter-spacing:.18em;text-transform:uppercase;font:10px Arial,sans-serif;cursor:pointer;transition:.3s}.btn:hover{background:transparent;color:#fff}.error{height:16px;color:#d6d6d6;font:11px Arial,sans-serif}.hidden{display:none!important}main{max-width:1050px;margin:auto;padding:0 22px 90px}.hero{min-height:85svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:70px 0 40px}.hero h1{font-size:clamp(43px,9vw,88px);font-weight:400;line-height:1.05;margin:24px 0}.hero .sub{font:11px Arial,sans-serif;letter-spacing:.35em;color:#aaa;text-transform:uppercase}.scroll{margin-top:55px;color:#888;font:10px Arial,sans-serif;letter-spacing:.25em}.section{padding:55px 0}.section-title{text-align:center;font-size:clamp(28px,5vw,43px);font-weight:400;margin:0 0 12px}.section-note{text-align:center;color:#999;font:11px Arial,sans-serif;letter-spacing:.15em;margin:0 0 35px}.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:720px;margin:35px auto}.unit{border:1px solid var(--line);padding:24px 8px;text-align:center;background:rgba(255,255,255,.025)}.num{font-size:clamp(27px,5vw,45px);display:block}.unit small{font:9px Arial,sans-serif;letter-spacing:.2em;color:#999;text-transform:uppercase}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.photo{margin:0;overflow:hidden;position:relative;background:#151515;border:1px solid var(--line);opacity:0;transform:translateY(35px);transition:opacity .9s ease,transform .9s ease;cursor:zoom-in}.photo.show{opacity:1;transform:translateY(0)}.photo img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s}.photo:hover img{transform:scale(1.055);filter:grayscale(.65) contrast(1.08)}.photo:nth-child(3n){transform:translateY(45px)}.photo:nth-child(3n).show{transform:translateY(0)}.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,rgba(0,0,0,.28));pointer-events:none}.message-wrap{text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 12px;margin-top:45px}.message-wrap .btn{margin-top:20px}.letter{max-width:720px;margin:35px auto 0;padding:30px 26px;border:1px solid var(--line);background:rgba(255,255,255,.035);text-align:left;line-height:1.9;color:#e7e7e7;font-size:17px;animation:unfold .9s ease both;white-space:pre-line}.signature{text-align:center;font-size:clamp(22px,4vw,30px);margin-top:30px;color:white}.footer{text-align:center;color:#777;font:10px Arial,sans-serif;letter-spacing:.22em;padding:50px 0 10px}.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:10;display:grid;place-items:center;padding:20px;cursor:zoom-out}.lightbox img{max-width:min(92vw,850px);max-height:90svh;object-fit:contain;filter:grayscale(1);animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}@keyframes unfold{from{opacity:0;transform:translateY(20px) scaleY(.96)}to{opacity:1;transform:none}}@media(max-width:600px){.gallery{grid-template-columns:1fr;gap:14px}.counter{gap:6px}.unit{padding:18px 4px}.unit small{font-size:8px}.hero{min-height:75svh}.letter{font-size:15px;padding:22px 18px}}
-</style></head>
-<body><canvas id="stars"></canvas>
-<section id="login" class="login screen"><div class="login-card"><div class="eyebrow">yalnızca sana özel</div><h1>Bir küçük sır…</h1><p>Bu sayfanın kapısı sana açılıyor.</p><form id="loginForm"><input id="password" type="password" inputmode="numeric" placeholder="ŞİFRE" autocomplete="off" aria-label="Şifre"><button class="btn" type="submit">Kapıyı aç</button><div class="error" id="error"></div></form></div></section>
-<div id="site" class="hidden screen"><main><header class="hero"><div class="eyebrow">12 · 10 · 2026 — bizim hikâyemiz</div><h1>Senli Mutlu<br>Yarınlara</h1><div class="sub">Birlikte başlayan güzel bir hikâye</div><div class="scroll">AŞAĞI KAYDIR &nbsp; ↓</div></header>
-<section class="section" id="time"><h2 class="section-title">Birlikte geçen zaman</h2><p class="section-note">HER SANİYESİ AYRI GÜZEL</p><div class="counter"><div class="unit"><span class="num" id="days">0</span><small>Gün</small></div><div class="unit"><span class="num" id="hours">00</span><small>Saat</small></div><div class="unit"><span class="num" id="minutes">00</span><small>Dakika</small></div><div class="unit"><span class="num" id="seconds">00</span><small>Saniye</small></div></div></section>
-<section class="section"><h2 class="section-title">Bizden kalan güzel anlar</h2><p class="section-note">HER FOTOĞRAFTA BAŞKA BİR HİKÂYE</p><div class="gallery" id="gallery">
-<figure class="photo"><img src="photo-01.jpeg" alt="Birlikte bir anımız" loading="lazy"></figure><figure class="photo"><img src="photo-02.jpeg" alt="Birlikte bir anımız" loading="lazy"></figure><figure class="photo"><img src="photo-03.jpeg" alt="Birlikte bir anımız" loading="lazy"></figure><figure class="photo"><img src="photo-04.jpeg" alt="Birlikte bir anımız" loading="lazy"></figure><figure class="photo"><img src="photo-05.jpeg" alt="Birlikte bir anımız" loading="lazy"></figure><figure class="photo"><img src="photo-06.jpeg" alt="Birlikte bir anımız" loading="lazy"></figure><figure class="photo"><img src="photo-07.jpeg" alt="Birlikte bir anımız" loading="lazy"></figure><figure class="photo"><img src="photo-08.jpeg" alt="Birlikte bir anımız" loading="lazy"></figure>
-</div></section>
-<section class="message-wrap"><div class="eyebrow">kalbimden sana</div><h2 class="section-title">Sana bir mesajım var</h2><p class="section-note">HAZIRSAN, KÜÇÜK BİR MEKTUP SENİ BEKLİYOR</p><button id="reveal" class="btn">Mektubu aç</button><article id="letter" class="letter hidden">Hayatıma girdiğin andan itibaren bir çok güzel duygu bedenimin her hücresine nüfuz etti . Hepsi birbirinden güzel ve özel duygular. Ama öyle bir duygu var ki hepsinden özel hepsinden kıymetli benim için . Ben seninle ilk defa hayallerimi gerçekleştirebileceğimi hissediyorum, hayal ettiğim o huzurlu ve mutlu hayatı kurabileceğimi düşünüyorum . Yaşattığın her şey için çoook teşekkür ederim, inşallah her günde beraber oluruz .<div class="signature">Senli mutlu yarınlara Ceylan gözlüm 💕🤍</div></article></section><footer class="footer">SONSUZA DEK, SENLİ YARINLARA</footer></main></div>
-<div id="lightbox" class="lightbox hidden" aria-label="Fotoğrafı kapat"><img id="lightboxImg" alt="Büyütülmüş fotoğraf"></div>
+:root {
+  --bg: #080808;
+  --fg: #f5f5f5;
+  --muted: #aaa;
+  --line: rgba(255,255,255,.17);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(255,255,255,.10), transparent 48%),
+    radial-gradient(ellipse at 10% 90%, rgba(255,255,255,.035), transparent 40%);
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .8;
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+}
+
+.hidden { display: none !important; }
+
+/* GİRİŞ EKRANI */
+
+.login {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(440px, 100%);
+  padding: 48px 30px;
+  text-align: center;
+  border: 1px solid var(--line);
+  background: rgba(12,12,12,.82);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 90px #000;
+  animation: cardAppear 1.3s ease both;
+}
+
+.eyebrow {
+  color: #aaa;
+  font: 10px Arial, sans-serif;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+}
+
+.login h1 {
+  font-size: clamp(36px, 8vw, 55px);
+  font-weight: 400;
+  margin: 22px 0 12px;
+}
+
+.login p {
+  color: #aaa;
+  font: 12px Arial, sans-serif;
+  letter-spacing: .12em;
+}
+
+.login input {
+  width: 100%;
+  margin: 25px 0 14px;
+  padding: 16px;
+  background: #111;
+  border: 1px solid #555;
+  color: white;
+  text-align: center;
+  letter-spacing: .35em;
+  outline: none;
+}
+
+.login input:focus {
+  border-color: white;
+  box-shadow: 0 0 20px rgba(255,255,255,.12);
+}
+
+.btn {
+  border: 1px solid #eee;
+  background: #eee;
+  color: #080808;
+  padding: 14px 25px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font: 10px Arial, sans-serif;
+  cursor: pointer;
+  transition: .35s;
+}
+
+.btn:hover {
+  background: transparent;
+  color: white;
+  box-shadow: 0 0 25px rgba(255,255,255,.13);
+}
+
+.error {
+  min-height: 18px;
+  margin-top: 12px;
+  color: #ddd;
+  font: 11px Arial, sans-serif;
+}
+
+/* ANA SAYFA */
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 22px 90px;
+}
+
+.hero {
+  min-height: 88svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 70px 0 40px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 9vw, 90px);
+  font-weight: 400;
+  line-height: 1.08;
+  margin: 25px 0;
+  animation: titleGlow 4s ease-in-out infinite alternate;
+}
+
+.hero .sub {
+  color: #aaa;
+  font: 11px Arial, sans-serif;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+}
+
+.scroll {
+  margin-top: 65px;
+  color: #888;
+  font: 10px Arial, sans-serif;
+  letter-spacing: .25em;
+  animation: float 2s infinite;
+}
+
+.section {
+  padding: 60px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(28px, 5vw, 43px);
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+.section-note {
+  text-align: center;
+  color: #999;
+  font: 10px Arial, sans-serif;
+  letter-spacing: .18em;
+  margin: 0 0 38px;
+}
+
+/* SAYAÇ */
+
+.counter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 720px;
+  margin: 35px auto;
+}
+
+.unit {
+  border: 1px solid var(--line);
+  padding: 25px 8px;
+  text-align: center;
+  background: rgba(255,255,255,.025);
+  transition: .4s;
+}
+
+.unit:hover {
+  background: rgba(255,255,255,.08);
+  transform: translateY(-5px);
+}
+
+.num {
+  font-size: clamp(27px, 5vw, 45px);
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit small {
+  color: #999;
+  font: 9px Arial, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* FOTOĞRAF GALERİSİ */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.photo {
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+  background: #151515;
+  border: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(45px) scale(.97);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(.2,.7,.2,1);
+  cursor: zoom-in;
+}
+
+.photo.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+  transition: transform 1.2s, filter .8s;
+}
+
+.photo:hover img {
+  transform: scale(1.06);
+  filter: grayscale(.55) contrast(1.1);
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 65%,
+    rgba(0,0,0,.35)
+  );
+}
+
+.photo:nth-child(3n) {
+  transform: translateY(55px) scale(.97);
+}
+
+.photo:nth-child(3n).show {
+  transform: translateY(0) scale(1);
+}
+
+/* MEKTUP */
+
+.message-wrap {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 75px 12px;
+  margin-top: 45px;
+}
+
+.message-wrap .btn {
+  margin-top: 20px;
+}
+
+.letter {
+  max-width: 720px;
+  margin: 35px auto 0;
+  padding: 35px 28px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.045);
+  text-align: left;
+  line-height: 2;
+  color: #e7e7e7;
+  font-size: 17px;
+  animation: letterOpen 1.3s ease both;
+  white-space: pre-line;
+}
+
+.signature {
+  text-align: center;
+  font-size: clamp(22px, 4vw, 30px);
+  margin-top: 35px;
+  color: white;
+}
+
+/* MÜZİK KONTROLÜ */
+
+.music-control {
+  position: fixed;
+  z-index: 8;
+  bottom: 22px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 17px;
+  color: white;
+  background: rgba(15,15,15,.88);
+  border: 1px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(12px);
+  font: 10px Arial, sans-serif;
+  letter-spacing: .13em;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.music-control:hover {
+  background: white;
+  color: black;
+}
+
+.music-icon {
+  font-size: 16px;
+}
+
+/* FOTOĞRAF BÜYÜTME */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.96);
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  cursor: zoom-out;
+  animation: fade .35s ease;
+}
+
+.lightbox img {
+  max-width: min(92vw, 900px);
+  max-height: 90svh;
+  object-fit: contain;
+  filter: grayscale(1);
+  animation: imageZoom .45s ease;
+}
+
+/* UÇUŞAN KALPLER */
+
+.floating-heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 2;
+  pointer-events: none;
+  color: rgba(255,255,255,.55);
+  animation: heartRise linear forwards;
+  text-shadow: 0 0 12px rgba(255,255,255,.3);
+}
+
+/* ALT BÖLÜM */
+
+.footer {
+  text-align: center;
+  color: #777;
+  font: 10px Arial, sans-serif;
+  letter-spacing: .22em;
+  padding: 55px 0 10px;
+}
+
+/* ANİMASYONLAR */
+
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 5px rgba(255,255,255,.08); }
+  to { text-shadow: 0 0 28px rgba(255,255,255,.25); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(9px); }
+}
+
+@keyframes letterOpen {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.97);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes imageZoom {
+  from { transform: scale(.92); opacity: .5; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes heartRise {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .7; }
+  85% { opacity: .5; }
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* TELEFON UYUMLULUĞU */
+
+@media(max-width:600px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .counter {
+    gap: 6px;
+  }
+
+  .unit {
+    padding: 18px 4px;
+  }
+
+  .unit small {
+    font-size: 8px;
+  }
+
+  .hero {
+    min-height: 78svh;
+  }
+
+  .letter {
+    font-size: 15px;
+    padding: 23px 18px;
+  }
+
+  .music-control {
+    bottom: 14px;
+    right: 12px;
+    padding: 11px 13px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- ŞİFRELİ GİRİŞ -->
+
+<section id="login" class="login screen">
+  <div class="login-card">
+    <div class="eyebrow">yalnızca sana özel</div>
+    <h1>Bir küçük sır…</h1>
+    <p>Bu sayfanın kapısı sana açılıyor.</p>
+
+    <form id="loginForm">
+      <input
+        id="password"
+        type="password"
+        inputmode="numeric"
+        placeholder="ŞİFRE"
+        autocomplete="off"
+        aria-label="Şifre"
+      >
+      <button class="btn" type="submit">Kapıyı aç</button>
+      <div class="error" id="error"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ANA SİTE -->
+
+<div id="site" class="hidden screen">
+
+<main>
+
+  <header class="hero">
+    <div class="eyebrow">12 · 10 · 2026 — bizim hikâyemiz</div>
+
+    <h1>Senli Mutlu<br>Yarınlara</h1>
+
+    <div class="sub">
+      Birlikte başlayan güzel bir hikâye
+    </div>
+
+    <div class="scroll">
+      AŞAĞI KAYDIR &nbsp; ↓
+    </div>
+  </header>
+
+  <!-- ZAMAN SAYACI -->
+
+  <section class="section" id="time">
+    <h2 class="section-title">Birlikte geçen zaman</h2>
+    <p class="section-note">HER SANİYESİ AYRI GÜZEL</p>
+
+    <div class="counter">
+      <div class="unit">
+        <span class="num" id="days">0</span>
+        <small>Gün</small>
+      </div>
+
+      <div class="unit">
+        <span class="num" id="hours">00</span>
+        <small>Saat</small>
+      </div>
+
+      <div class="unit">
+        <span class="num" id="minutes">00</span>
+        <small>Dakika</small>
+      </div>
+
+      <div class="unit">
+        <span class="num" id="seconds">00</span>
+        <small>Saniye</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOTOĞRAF GALERİSİ -->
+
+  <section class="section">
+    <h2 class="section-title">Bizden kalan güzel anlar</h2>
+    <p class="section-note">
+      HER FOTOĞRAFTA BAŞKA BİR HİKÂYE
+    </p>
+
+    <div class="gallery" id="gallery">
+
+      <figure class="photo">
+        <img src="photo-01.jpeg" alt="Birlikte güzel bir anımız" loading="lazy">
+      </figure>
+
+      <figure class="photo">
+        <img src="photo-02.jpeg" alt="Birlikte güzel bir anımız" loading="lazy">
+      </figure>
+
+      <figure class="photo">
+        <img src="photo-03.jpeg" alt="Birlikte güzel bir anımız" loading="lazy">
+      </figure>
+
+      <figure class="photo">
+        <img src="photo-04.jpeg" alt="Birlikte güzel bir anımız" loading="lazy">
+      </figure>
+
+      <figure class="photo">
+        <img src="photo-05.jpeg" alt="Birlikte güzel bir anımız" loading="lazy">
+      </figure>
+
+      <figure class="photo">
+        <img src="photo-06.jpeg" alt="Birlikte güzel bir anımız" loading="lazy">
+      </figure>
+
+      <figure class="photo">
+        <img src="photo-07.jpeg" alt="Birlikte güzel bir anımız" loading="lazy">
+      </figure>
+
+      <figure class="photo">
+        <img src="photo-08.jpeg" alt="Birlikte güzel bir anımız" loading="lazy">
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ÖZEL MEKTUP -->
+
+  <section class="message-wrap">
+
+    <div class="eyebrow">kalbimden sana</div>
+
+    <h2 class="section-title">Sana bir mesajım var</h2>
+
+    <p class="section-note">
+      HAZIRSAN, KÜÇÜK BİR MEKTUP SENİ BEKLİYOR
+    </p>
+
+    <button id="reveal" class="btn">
+      Mektubu aç
+    </button>
+
+    <article id="letter" class="letter hidden">
+      Hayatıma girdiğin andan itibaren bir çok güzel duygu bedenimin her hücresine nüfuz etti . Hepsi birbirinden güzel ve özel duygular. Ama öyle bir duygu var ki hepsinden özel hepsinden kıymetli benim için . Ben seninle ilk defa hayallerimi gerçekleştirebileceğimi hissediyorum, hayal ettiğim o huzurlu ve mutlu hayatı kurabileceğimi düşünüyorum . Yaşattığın her şey için çoook teşekkür ederim, inşallah her günde beraber oluruz .
+
+      <div class="signature">
+        Senli mutlu yarınlara Ceylan gözlüm 💕🤍
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="footer">
+    SONSUZA DEK, SENLİ YARINLARA
+  </footer>
+
+</main>
+</div>
+
+<!-- MÜZİK -->
+
+<audio id="music" src="sarkimiz.mp3" loop preload="auto"></audio>
+
+<button id="musicButton" class="music-control hidden" type="button">
+  <span class="music-icon" id="musicIcon">♫</span>
+  <span id="musicText">ŞARKIYI BAŞLAT</span>
+</button>
+
+<!-- FOTOĞRAF BÜYÜTME -->
+
+<div id="lightbox" class="lightbox hidden" aria-label="Fotoğrafı kapat">
+  <img id="lightboxImg" alt="Büyütülmüş fotoğraf">
+</div>
+
 <script>
-// Bu, romantik bir ön kapıdır; istemci tarafındaki şifre gerçek güvenlik sağlamaz.
-const PASS='12102026';const login=document.getElementById('login'),site=document.getElementById('site');document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('password').value===PASS){login.classList.add('hidden');site.classList.remove('hidden');startCounter();observePhotos()}else{document.getElementById('error').textContent='Şifre doğru değil. Bir daha dene.'}});
-function startCounter(){const start=new Date(2026,9,12,0,0,0).getTime();function tick(){let diff=Math.max(0,Date.now()-start);const d=Math.floor(diff/86400000);diff%=86400000;document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(Math.floor(diff/3600000)).padStart(2,'0');diff%=3600000;document.getElementById('minutes').textContent=String(Math.floor(diff/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(diff/1000)%60).padStart(2,'0')}tick();setInterval(tick,1000)}
-function observePhotos(){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.photo').forEach(p=>obs.observe(p))}
-document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('letter').classList.remove('hidden');document.getElementById('reveal').textContent='Mektubun açık';document.getElementById('reveal').disabled=true});
-const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightboxImg');document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.remove('hidden')}));lb.addEventListener('click',()=>lb.classList.add('hidden'));
-// Hafif, sürekli hareket eden yıldız/toz parçacıkları
-const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let w,h,particles=[];function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';particles=Array.from({length:Math.min(95,Math.floor(innerWidth/9))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,v:Math.random()*.28+.08,a:Math.random()*.55+.12}))}function draw(){ctx.clearRect(0,0,w,h);for(const p of particles){ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${p.a})`;ctx.fill();p.y-=p.v*devicePixelRatio;if(p.y<0){p.y=h;p.x=Math.random()*w}}requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
-</script></body></html>
+
+// ŞİFRE
+// Bu romantik bir ön kapıdır; istemci tarafındaki şifre
+// gerçek veya yüksek güvenlikli bir erişim koruması değildir.
+
+const PASS = "12102026";
+
+const login = document.getElementById("login");
+const site = document.getElementById("site");
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+const musicText = document.getElementById("musicText");
+const musicIcon = document.getElementById("musicIcon");
+
+let counterStarted = false;
+
+// ŞİFRE KONTROLÜ
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const entered = document.getElementById("password").value;
+
+  if (entered === PASS) {
+
+    login.classList.add("hidden");
+    site.classList.remove("hidden");
+    musicButton.classList.remove("hidden");
+
+    startCounter();
+    observePhotos();
+    startHearts();
+
+    // Kullanıcının giriş dokunuşuyla müzik başlatmayı dene.
+    try {
+      await music.play();
+      updateMusicButton(true);
+    } catch (error) {
+      updateMusicButton(false);
+    }
+
+  } else {
+    document.getElementById("error").textContent =
+      "Şifre doğru değil. Bir daha dene.";
+  }
+});
+
+// MÜZİK KONTROLÜ
+
+function updateMusicButton(isPlaying) {
+  musicIcon.textContent = isPlaying ? "♫" : "♪";
+  musicText.textContent = isPlaying ? "ŞARKIYI DURDUR" : "ŞARKIYI BAŞLAT";
+}
+
+musicButton.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      updateMusicButton(true);
+    } catch (error) {
+      musicText.textContent = "TEKRAR DENE";
+    }
+  } else {
+    music.pause();
+    updateMusicButton(false);
+  }
+});
+
+music.addEventListener("play", () => updateMusicButton(true));
+music.addEventListener("pause", () => updateMusicButton(false));
+
+// ZAMAN SAYACI
+
+function startCounter() {
+
+  if (counterStarted) return;
+  counterStarted = true;
+
+  // 12 Ekim 2026, Türkiye yerel saatiyle gece yarısı
+  const start = new Date(2026, 9, 12, 0, 0, 0).getTime();
+
+  function tick() {
+
+    let diff = Date.now() - start;
+
+    if (diff < 0) diff = 0;
+
+    const days = Math.floor(diff / 86400000);
+    diff %= 86400000;
+
+    const hours = Math.floor(diff / 3600000);
+    diff %= 3600000;
+
+    const minutes = Math.floor(diff / 60000);
+    diff %= 60000;
+
+    const seconds = Math.floor(diff / 1000);
+
+    document.getElementById("days").textContent = days;
+
+    document.getElementById("hours").textContent =
+      String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+      String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+      String(seconds).padStart(2, "0");
+  }
+
+  tick();
+  setInterval(tick, 1000);
+}
+
+// FOTOĞRAFLARIN EKRANA GİRİŞ ANİMASYONU
+
+function observePhotos() {
+
+  const photos = document.querySelectorAll(".photo");
+
+  if (!("IntersectionObserver" in window)) {
+    photos.forEach(photo => photo.classList.add("show"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  }, { threshold: 0.12 });
+
+  photos.forEach(photo => observer.observe(photo));
+}
+
+// MEKTUBU AÇMA
+
+document.getElementById("reveal").addEventListener("click", () => {
+
+  const letter = document.getElementById("letter");
+  const button = document.getElementById("reveal");
+
+  letter.classList.remove("hidden");
+
+  button.textContent = "Mektubun açık";
+  button.disabled = true;
+
+  letter.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+});
+
+// FOTOĞRAFI BÜYÜTME
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+
+document.querySelectorAll(".photo img").forEach(img => {
+
+  img.addEventListener("click", () => {
+    lightboxImg.src = img.src;
+    lightbox.classList.remove("hidden");
+  });
+
+});
+
+lightbox.addEventListener("click", () => {
+  lightbox.classList.add("hidden");
+  lightboxImg.src = "";
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    lightbox.classList.add("hidden");
+    lightboxImg.src = "";
+  }
+});
+
+// HAREKETLİ YILDIZLAR VE PARILTILAR
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let w, h, particles = [];
+
+function resizeCanvas() {
+
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+  w = window.innerWidth;
+  h = window.innerHeight;
+
+  canvas.width = w * ratio;
+  canvas.height = h * ratio;
+
+  canvas.style.width = w + "px";
+  canvas.style.height = h + "px";
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  particles = Array.from({
+    length: Math.min(120, Math.floor(w / 6))
+  }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 1.5 + .3,
+    speed: Math.random() * .35 + .08,
+    alpha: Math.random() * .6 + .15,
+    phase: Math.random() * Math.PI * 2
+  }));
+}
+
+let frame = 0;
+
+function drawStars() {
+
+  ctx.clearRect(0, 0, w, h);
+
+  frame += .015;
+
+  particles.forEach(p => {
+
+    const shimmer = .55 + Math.sin(frame + p.phase) * .35;
+
+    ctx.beginPath();
+
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+
+    ctx.fillStyle =
+      `rgba(255,255,255,${p.alpha * shimmer})`;
+
+    ctx.fill();
+
+    p.y -= p.speed;
+
+    if (p.y < -5) {
+      p.y = h + 5;
+      p.x = Math.random() * w;
+    }
+
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+drawStars();
+
+// UÇUŞAN KALPLER
+
+function startHearts() {
+
+  const symbols = ["♡", "♥", "✧", "♡"];
+
+  function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+      (Math.random() * 15 + 12) + "px";
+
+    const duration = Math.random() * 7 + 9;
+
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration * 1000);
+
+  }
+
+  createHeart();
+
+  setInterval(createHeart, 1500);
+}
+
+</script>
+
+</body>
+</html>
